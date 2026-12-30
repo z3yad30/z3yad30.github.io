@@ -173,7 +173,9 @@
   const $$ = (sel, ctx) => Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
   const pad2 = (n) => String(n).padStart(2, "0");
   const artUrl = (key) => "images/projects/hero-" + key + ".jpg";
+  const artUrlSm = (key) => "images/projects/hero-" + key + "-900.jpg";
   const posterUrl = (key) => "images/projects/poster-" + key + ".jpg";
+  const posterUrlSm = (key) => "images/projects/poster-" + key + "-320.jpg";
 
   /* ── year ─────────────────────────────────────────────── */
   const yearEl = $("#year");
@@ -294,7 +296,8 @@
       btn.setAttribute("aria-label", p.title + " — " + p.tag);
       btn.dataset.index = String(i);
       btn.innerHTML =
-        '<img src="' + posterUrl(p.key) + '" alt="' + p.title + ' key art" loading="lazy" decoding="async" width="148" height="222">' +
+        '<img src="' + posterUrlSm(p.key) + '" srcset="' + posterUrlSm(p.key) + ' 320w, ' + posterUrl(p.key) + ' 520w" ' +
+        'sizes="(max-width: 760px) 104px, 132px" alt="' + p.title + ' key art" loading="lazy" decoding="async" width="148" height="222">' +
         '<span class="poster-num">' + pad2(i + 1) + "</span>" +
         '<span class="poster-name">' + p.title + "</span>";
       btn.addEventListener("click", () => {
@@ -308,26 +311,32 @@
     if (railCount) railCount.textContent = String(PROJECTS.length);
   }
 
-  function setArt(url) {
+  let artToken = 0;
+  function setArt(key) {
     const incoming = frontIsA ? artB : artA;
     const outgoing = frontIsA ? artA : artB;
     if (!incoming || !outgoing) return;
-    incoming.style.backgroundImage = 'url("' + url + '")';
-    // restart the slow zoom on the incoming layer
-    incoming.style.transition = "none";
+    const img = incoming.querySelector("img");
+    const token = ++artToken;
+    const show = () => {
+      if (token !== artToken) return;
+      incoming.classList.add("is-on");
+      outgoing.classList.remove("is-on");
+      frontIsA = !frontIsA;
+    };
     incoming.classList.remove("is-on");
-    void incoming.offsetWidth;
-    incoming.style.transition = "";
-    incoming.classList.add("is-on");
-    outgoing.classList.remove("is-on");
-    frontIsA = !frontIsA;
+    img.onload = show;
+    img.srcset = artUrlSm(key) + " 900w, " + artUrl(key) + " 1600w";
+    img.sizes = "100vw";
+    img.src = artUrl(key);
+    if (img.complete && img.naturalWidth) show();
   }
 
   function preload(i) {
     [i - 1, i + 1, i + 2].forEach((n) => {
       const idx = (n + PROJECTS.length) % PROJECTS.length;
       const img = new Image();
-      img.src = artUrl(PROJECTS[idx].key);
+      img.src = window.innerWidth <= 760 ? artUrlSm(PROJECTS[idx].key) : artUrl(PROJECTS[idx].key);
     });
   }
 
@@ -336,7 +345,7 @@
     const p = PROJECTS[idx];
     current = idx;
 
-    setArt(artUrl(p.key));
+    setArt(p.key);
     preload(idx);
 
     if (elNum) elNum.textContent = pad2(idx + 1);
@@ -483,8 +492,40 @@
     reel.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(2) + "%");
   });
 
+  /* ── mobile menu ──────────────────────────────────────── */
+  const navToggle = $("#nav-toggle");
+  const mobileMenu = $("#mobile-menu");
+  function setMenu(open) {
+    if (!mobileMenu || !navToggle) return;
+    document.documentElement.classList.toggle("is-menu-open", open);
+    mobileMenu.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  navToggle?.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("is-open")));
+  $$(".mobile-nav a, .mobile-menu-foot a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenu(false); });
+
+  /* ── swipe the artwork to change project (touch) ──────── */
+  const artZone = $(".reel-bg");
+  let touchX = 0, touchY = 0, touching = false;
+  artZone?.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    touchX = t.clientX; touchY = t.clientY; touching = true;
+  }, { passive: true });
+  artZone?.addEventListener("touchend", (e) => {
+    if (!touching) return;
+    touching = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX;
+    const dy = t.clientY - touchY;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3) select(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
   /* ── gentle magnetic pull on primary buttons ──────────── */
-  $$(".btn").forEach((btn) => {
+  const hasHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (hasHover) $$(".btn").forEach((btn) => {
     btn.addEventListener("pointermove", (e) => {
       const r = btn.getBoundingClientRect();
       const x = (e.clientX - r.left - r.width / 2) / r.width;
@@ -504,7 +545,8 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      const offset = id === "#top" || id === "#work" ? 0 : 76;
+      setMenu(false);
+      const offset = window.innerWidth <= 760 ? (id === "#top" || id === "#work" ? 0 : 58) : (id === "#top" || id === "#work" ? 0 : 76);
       const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top: top, behavior: "smooth" });
       history.replaceState(null, "", id);
