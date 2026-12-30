@@ -1,94 +1,85 @@
-// script.js
-(function() {
-  // THEME TOGGLE with neon vibes
-  const themeBtn = document.getElementById('theme-toggle');
-  const body = document.body;
-  const icon = themeBtn?.querySelector('i');
-  function applyTheme(isLight) {
-    if (isLight) {
-      body.classList.add('light-mode');
-      if (icon) {
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-      }
-    } else {
-      body.classList.remove('light-mode');
-      if (icon) {
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-      }
+// portfolio interactions — no dependencies
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* year */
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* topbar + scroll progress */
+  var topbar = document.getElementById("topbar");
+  var bar = document.getElementById("progress-bar");
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if (topbar) topbar.classList.toggle("scrolled", y > 24);
+    if (bar) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
     }
   }
-  const saved = localStorage.getItem('theme');
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  let isLight = saved ? saved === 'light' : prefersLight;
-  applyTheme(isLight);
-  themeBtn?.addEventListener('click', () => {
-    isLight = !isLight;
-    applyTheme(isLight);
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || reduce) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var siblings = Array.prototype.slice.call(
+          el.parentElement ? el.parentElement.children : []
+        ).filter(function (n) { return n.classList && n.classList.contains("reveal"); });
+        var i = Math.max(0, siblings.indexOf(el));
+        el.style.transitionDelay = Math.min(i * 70, 350) + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+    /* safety net: anything already on screen reveals even if the observer is late */
+    function sweep() {
+      items.forEach(function (el) {
+        if (el.classList.contains("in")) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.96 && r.bottom > 0) el.classList.add("in");
+      });
+    }
+    setTimeout(sweep, 700);
+    window.addEventListener("load", sweep);
+  }
+
+  /* hero word lift */
+  document.querySelectorAll("[data-split] .line").forEach(function (line, i) {
+    line.innerHTML = "<span>" + line.innerHTML + "</span>";
+    var inner = line.firstElementChild;
+    inner.style.transform = "translateY(105%)";
+    inner.style.transition = "transform .9s cubic-bezier(.22,1,.36,1) " + (0.08 * i + 0.1) + "s";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { inner.style.transform = "none"; });
+    });
   });
 
-  // TYPEWRITER - fresh lines for Gen Z energy
-  const typeEl = document.getElementById('typewriter');
-  const lines = ["⚡ AI Engineer | GenZ Creator", "🤖 LLMs, RAG & FastAPI", "✨ building the future one model at a time", "🧠 Data Science student turned maker"];
-  let lineIdx = 0, charIdx = 0, isDeleting = false;
-  function typeEffect() {
-    if (!typeEl) return;
-    const currentLine = lines[lineIdx];
-    if (isDeleting) {
-      typeEl.textContent = currentLine.substring(0, charIdx - 1);
-      charIdx--;
-    } else {
-      typeEl.textContent = currentLine.substring(0, charIdx + 1);
-      charIdx++;
-    }
-    if (!isDeleting && charIdx === currentLine.length) {
-      isDeleting = true;
-      setTimeout(typeEffect, 1500);
-      return;
-    }
-    if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      lineIdx = (lineIdx + 1) % lines.length;
-      setTimeout(typeEffect, 400);
-      return;
-    }
-    setTimeout(typeEffect, isDeleting ? 45 : 75);
-  }
-  setTimeout(typeEffect, 500);
-
-  // SCROLL REVEAL with smooth intersection
-  const revealElements = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
+  /* card spotlight */
+  if (!reduce) {
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+      });
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
-  revealElements.forEach(el => observer.observe(el));
+  }
 
-  // FOOTER YEAR
-  const yearSpan = document.getElementById('year');
-  if (yearSpan) yearSpan.textContent = new Date().getFullYear();
-
-  // EXTERNAL LINKS - security & new tab
-  document.querySelectorAll('a[href^="http"]').forEach(link => {
-    if (link.hostname !== window.location.hostname) {
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
+  /* external links: new tab + safe rel */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.hostname && a.hostname !== window.location.hostname) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
     }
   });
-
-  // Optional: subtle parallax effect on hero image? just for fun
-  const heroImg = document.querySelector('.hero-image img');
-  if (heroImg && !window.matchMedia('(pointer: coarse)').matches) {
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 10;
-      const y = (e.clientY / window.innerHeight - 0.5) * 10;
-      heroImg.style.transform = `translate(${x}px, ${y}px)`;
-    });
-  }
 })();
