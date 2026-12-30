@@ -1,298 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Zeyad Refaey — AI engineer and data science student in Cairo. LLM systems, retrieval pipelines, and the data platforms underneath them.">
-  <title>Zeyad Refaey | AI Engineer &amp; Creator</title>
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Zeyad Refaey | AI Engineer &amp; Creator">
-  <meta property="og:description" content="LLM systems, retrieval pipelines, and the data platforms underneath them. Data Science @ ECU '27, Cairo.">
-  <meta property="og:url" content="https://z3yad30.github.io/">
-  <meta property="og:image" content="https://z3yad30.github.io/images/profile.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeyad Refaey — AI Engineer &amp; Data Scientist</title>
+<meta name="description" content="Zeyad Refaey — AI engineer and data science student in Cairo. LLM systems, retrieval pipelines, and the data platforms underneath them.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Zeyad Refaey — AI Engineer &amp; Data Scientist">
+<meta property="og:description" content="LLM systems, retrieval pipelines, and the data platforms underneath them. Data Science @ ECU '27, Cairo.">
+<meta property="og:url" content="https://z3yad30.github.io/">
+<meta property="og:image" content="https://z3yad30.github.io/images/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080b'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-size='15' font-weight='700' fill='%23f2a93b' text-anchor='middle'%3EZR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg-mesh">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
-<div class="grid-overlay"></div>
-<div class="scanline"></div>
 
-<nav class="topbar">
-  <div class="logo">ZR.</div>
-  <div class="nav-right">
-    <span class="status"><span class="status-dot"></span> open to work</span>
-    <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Zeyad Refaey, top of page">
+    <span class="brand-mark">ZR</span>
+    <span class="brand-name">Zeyad&nbsp;Refaey</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work" data-num="01">Work</a>
+    <a href="#about" data-num="02">About</a>
+    <a href="#path" data-num="03">Path</a>
+    <a href="#stack" data-num="04">Stack</a>
+    <a href="#contact" data-num="05">Contact</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="status"><i class="dot"></i>Open to work</span>
+    <a class="btn btn-sm" href="mailto:zeyad.mo.refaey@gmail.com">Email me</a>
   </div>
-</nav>
+</header>
 
-<div class="container">
-  <header class="hero">
+<main id="top">
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="hero-image">
-        <img src="images/profile.jpg" alt="Zeyad Mohamed Refaey" width="1000" height="1250" onerror="this.src='https://placehold.co/400x500?text=ZR'">
-        <div class="image-ring"></div>
-      </div>
-      <div class="hero-content">
-        <div class="hero-eyebrow">✦ AI ENGINEER · DATA SCIENCE @ ECU '27</div>
-        <h1 class="gradient-text">Zeyad <br><span>Refaey</span></h1>
-        <div id="typewriter"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>AI engineer · data science @ ECU '27 · Cairo</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Zeyad</span></span>
+          <span class="line"><span class="accent">Refaey</span></span>
+        </h1>
         <p class="hero-lede">I build AI systems that hold up outside a notebook: retrieval that cites its sources, scores that explain themselves, and the pipelines that keep them fed.</p>
         <div class="hero-actions">
-          <a href="mailto:zeyad.mo.refaey@gmail.com" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Email me</a>
-          <a href="https://github.com/z3yad30" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-github"></i> GitHub</a>
-          <a href="https://linkedin.com/in/zeyadrefaey" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a class="btn btn-primary" href="#work">
+            <span>See the work</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/z3yad30" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/zeyadrefaey" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <div class="contact-pills">
-          <a href="tel:+201026887363" class="pill"><i class="fas fa-phone"></i> +20 102 688 7363</a>
-          <a href="#" class="pill"><i class="fas fa-location-dot"></i> Cairo, EG</a>
-          <a href="mailto:zeyad.mo.refaey@gmail.com" class="pill"><i class="fas fa-envelope"></i> zeyad.mo.refaey@gmail.com</a>
-        </div>
+        <ul class="hero-meta">
+          <li><span>Now</span>Shipping Decision-Mirror, graduation project</li>
+          <li><span>Base</span>Cairo, Egypt · EET</li>
+        </ul>
       </div>
-    </div>
-  </header>
 
-  <section class="glass-card reveal">
-    <div class="card-header"><div class="icon-bubble"><i class="fas fa-user-astronaut"></i></div><h2>About Me</h2></div>
-    <p class="summary-text">Most of what I build lands in the awkward middle of AI: retrieval that has to cite, scores that have to be explained, pipelines that have to run every hour without anyone watching. That is the part I like.</p>
-    <p class="summary-text">I lead a ten-person team on <strong>Decision-Mirror</strong>, our graduation project, where I own the merges, the evaluation and the final delivery. Outside university I have shipped a RAG assistant over smart-contract PDFs, a fine-tuned sentiment API, and an hourly forecasting pipeline for California electricity demand.</p>
-    <p class="summary-text">Currently looking for a junior data engineering or applied AI role: full-time, on-site in Cairo or remote.</p>
-    <div class="stats-row">
-      <div><span class="stat-num cyan">19</span><br>projects built</div>
-      <div><span class="stat-num pink">1,384</span><br>tests green</div>
-      <div><span class="stat-num lime">10</span><br>engineers led</div>
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <img src="images/profile.jpg" alt="Portrait of Zeyad Refaey" width="1000" height="1250" decoding="async">
+          <div class="portrait-sheen" aria-hidden="true"></div>
+        </div>
+        <figcaption class="portrait-caption"><span>Zeyad Mohamed Ahmed Refaey</span><span>est. 2005</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="hero-strip" aria-label="At a glance">
+      <div class="strip-item"><b data-count="19">19</b><span>projects built</span></div>
+      <div class="strip-item"><b data-count="1384">1,384</b><span>tests green</span></div>
+      <div class="strip-item"><b data-count="10">10</b><span>engineers led</span></div>
+      <div class="strip-item"><b data-count="45" data-suffix="k">45k</b><span>customers segmented</span></div>
+      <div class="strip-hint"><span class="scroll-cue" aria-hidden="true"></span>scroll</div>
     </div>
   </section>
 
-  <div class="two-col-grid">
-    <div class="left-col">
-      <section class="glass-card reveal"><div class="card-header"><div class="icon-bubble pink"><i class="fas fa-graduation-cap"></i></div><h2>Education</h2></div>
-        <div class="edu-item"><h3>BSc in Data Science</h3><p class="institution">Egyptian Chinese University (ECU)</p><p class="date">Faculty of Computers &amp; IT · 2023 – 2027</p><p class="edu-note">Graduation project: Decision-Mirror.</p></div>
-      </section>
-      <section class="glass-card reveal"><div class="card-header"><div class="icon-bubble cyan"><i class="fas fa-briefcase"></i></div><h2>Work Experience</h2></div>
-        <div class="exp-item"><div class="exp-header"><div class="exp-title"><h3>Data Science Intern</h3><span class="badge">@ Fawry</span></div><span class="exp-date">Dec 2025 – Jan 2026</span></div>
-          <ul class="exp-list"><li><span class="bullet"></span>NLP sentiment system with LSTM/GRU + FastAPI</li><li><span class="bullet"></span>K-Means clustering on 45k+ bank customers</li><li><span class="bullet"></span>Neural nets and regression models for finance</li></ul>
-        </div>
-        <div class="exp-item"><div class="exp-header"><div class="exp-title"><h3>Data Analysis Intern</h3><span class="badge purple-badge">@ NTI</span></div><span class="exp-date">2025</span></div>
-          <ul class="exp-list"><li><span class="bullet"></span>Power BI dashboards, SQL and Python EDA</li></ul>
-        </div>
-      </section>
-      <section class="glass-card reveal"><div class="card-header"><div class="icon-bubble purple"><i class="fas fa-code-branch"></i></div><h2>Training &amp; Badges</h2></div>
-        <div class="training-list">
-          <div class="training-item"><div class="training-head"><h3>Generative AI — Advanced</h3><span class="training-tag">NVIDIA DLI</span></div><p class="training-desc">RAG agents, LLMs, vector DB, 100h intensive</p></div>
-          <div class="training-item"><div class="training-head"><h3>Generative AI — Beginner Level</h3><span class="training-tag">NVIDIA DLI</span></div><p class="training-desc">Prompt engineering, LLMs, RAG concepts, 35h</p></div>
-        </div>
-      </section>
+  <!-- ══════════════ PROJECTS REEL ══════════════ -->
+  <section class="reel" id="work" aria-label="Projects">
+    <div class="reel-bg" aria-hidden="true">
+      <div class="reel-art is-on" id="art-a"></div>
+      <div class="reel-art" id="art-b"></div>
+      <div class="reel-scrim"></div>
+      <div class="reel-spot" id="reel-spot"></div>
     </div>
-    <div class="right-col">
-      <section class="glass-card reveal"><div class="card-header"><div class="icon-bubble yellow"><i class="fas fa-cogs"></i></div><h2>Tech Stack</h2></div>
-        <div class="skills-grid">
-          <div class="skill-block"><h4>Languages</h4><div class="skill-pills"><span class="spill">Python</span><span class="spill">SQL</span><span class="spill">TypeScript</span><span class="spill">R</span></div></div>
-          <div class="skill-block"><h4>ML &amp; Deep Learning</h4><div class="skill-pills"><span class="spill">PyTorch</span><span class="spill">TensorFlow</span><span class="spill">scikit-learn</span><span class="spill">HuggingFace</span></div></div>
-          <div class="skill-block"><h4>LLM &amp; Retrieval</h4><div class="skill-pills"><span class="spill">LangChain</span><span class="spill">Chroma</span><span class="spill">Sentence-Transformers</span><span class="spill">OpenRouter</span></div></div>
-          <div class="skill-block"><h4>Data &amp; Infra</h4><div class="skill-pills"><span class="spill">PostgreSQL</span><span class="spill">Kestra</span><span class="spill">Docker</span><span class="spill">Git</span></div></div>
-          <div class="skill-block"><h4>Serving &amp; UI</h4><div class="skill-pills"><span class="spill">FastAPI</span><span class="spill">Streamlit</span><span class="spill">Gradio</span><span class="spill">React</span></div></div>
-          <div class="skill-block"><h4>Analytics</h4><div class="skill-pills"><span class="spill">Power BI</span><span class="spill">pandas</span><span class="spill">Plotly</span><span class="spill">Jupyter</span></div></div>
+
+    <div class="reel-inner">
+      <div class="reel-copy">
+        <div class="reel-eyebrow">
+          <span class="reel-count"><b id="reel-num">01</b><i>/</i><span id="reel-total">18</span></span>
+          <span class="reel-tag" id="reel-tag">Graduation project · Team lead</span>
         </div>
-      </section>
-      <section class="glass-card reveal"><div class="card-header"><div class="icon-bubble green"><i class="fas fa-certificate"></i></div><h2>Certifications</h2></div>
-        <ul class="cert-grid"><li><i class="fas fa-medal"></i> Building RAG Agents with LLMs — NVIDIA DLI</li><li><i class="fas fa-medal"></i> Prompt Engineering &amp; LLM Apps — NVIDIA</li><li><i class="fas fa-medal"></i> Deep Learning with PyTorch — Mahara Tech</li><li><i class="fas fa-medal"></i> AI &amp; Machine Learning — Sprints</li></ul>
-      </section>
+        <h2 class="reel-title" id="reel-title">Decision-Mirror</h2>
+        <p class="reel-desc" id="reel-desc"></p>
+        <div class="reel-metrics" id="reel-metrics"></div>
+        <div class="reel-tech" id="reel-tech"></div>
+        <div class="reel-actions">
+          <a class="btn btn-primary" id="reel-repo" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Open repository</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-ghost" id="reel-advance" type="button">Next project</button>
+        </div>
+      </div>
+
+      <div class="reel-rail">
+        <div class="rail-head">
+          <span class="rail-label">All projects <i id="rail-count">18</i></span>
+          <span class="rail-hint">← → to browse</span>
+          <div class="rail-nav">
+            <button type="button" id="rail-prev" aria-label="Previous projects">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="rail-next" aria-label="Next projects">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail-track" id="rail-track" tabindex="0" role="listbox" aria-label="Project list"></div>
+        <div class="rail-progress" aria-hidden="true"><i id="rail-bar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="noscript">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="https://github.com/z3yad30/Decision-Mirror">Decision-Mirror</a> — graduation project, LLM trait extraction for personal decision profiles.</li>
+        <li><a href="https://github.com/z3yad30/DE_Project">California Electricity Demand</a> — hourly demand pipeline, PostgreSQL + Kestra + Power BI.</li>
+        <li><a href="https://github.com/z3yad30/bank-marketing-project">Bank Marketing Deposit Analysis</a> — 41,176 cleaned records, logistic regression, Power BI dashboard.</li>
+        <li><a href="https://github.com/z3yad30/Contract-Summary-Q-A-Assistant">Smart Contract Q&amp;A</a> — retrieval-augmented answers over legal PDFs with citations.</li>
+        <li><a href="https://github.com/z3yad30/bank-customer-segmentation-clustering">Bank Customer Segmentation</a> — 45,000 customers into five segments, K-Means + PCA, Streamlit.</li>
+        <li><a href="https://github.com/z3yad30/roberta-large-sentiment-imdb">RoBERTa Sentiment API</a> — fine-tuned RoBERTa behind FastAPI, 93% IMDB accuracy.</li>
+        <li><a href="https://github.com/z3yad30/VideoMind">VideoMind</a> — ask questions about a video, timestamped answers.</li>
+        <li><a href="https://github.com/z3yad30/creativa_hckathon">Down Syndrome Support Assistant</a> — grounded assistant for caregivers, built at Creativa.</li>
+        <li><a href="https://github.com/z3yad30/fake_job_detection">Fake Job Posting Detection</a> — flags fraudulent listings from text and metadata.</li>
+        <li><a href="https://github.com/z3yad30/SDAT_Project">Indoor Floor-Plan GIS</a> — georeferenced campus floor plan turned into an interactive map.</li>
+        <li><a href="https://github.com/z3yad30/sport_analysis">World Cup 2022 Dashboard</a> — every match of the tournament in one place.</li>
+        <li><a href="https://github.com/z3yad30/ORVA-OnRoad-Vehicle-Assistance">ORVA — roadside assistance</a> — drivers, mechanics and admin dashboards.</li>
+        <li><a href="https://github.com/z3yad30/OS-Process-Scheduler">CPU Scheduling Visualiser</a> — HPF, FCFS, Round Robin and SRTF compared.</li>
+        <li><a href="https://github.com/z3yad30/Sales-Data-Warehouse-ETL-Pipeline">Sales Data Warehouse</a> — AdventureWorks into a star-schema warehouse.</li>
+        <li><a href="https://github.com/z3yad30/Ride-Booking-Analytics-Dashboard-Power-BI-">Ride Booking Dashboard</a> — Power BI build over ride-booking data.</li>
+        <li><a href="https://github.com/z3yad30/customer-spending-prediction-xgboost">Customer Spending Prediction</a> — XGBoost regressor on demographics and income.</li>
+        <li><a href="https://github.com/z3yad30/Electricity_Bill_Prediction">Electricity Load Prediction</a> — regression models forecasting load.</li>
+        <li><a href="https://github.com/z3yad30/transfer-learning-resnet50-mnist">Transfer Learning with ResNet-50</a> — frozen ImageNet backbone with a custom head.</li>
+      </ul>
+    </div>
+  </noscript>
+
+  <!-- ══════════════ MARQUEE ══════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>LLM systems</span><i>◆</i><span>Retrieval that cites</span><i>◆</i><span>Data platforms</span><i>◆</i><span>Forecasting</span><i>◆</i><span>Evaluation</span><i>◆</i><span>Shipping</span><i>◆</i>
+      <span>LLM systems</span><i>◆</i><span>Retrieval that cites</span><i>◆</i><span>Data platforms</span><i>◆</i><span>Forecasting</span><i>◆</i><span>Evaluation</span><i>◆</i><span>Shipping</span><i>◆</i>
     </div>
   </div>
 
-  <section class="projects-section" id="work">
-    <div class="section-header reveal"><div class="icon-bubble pink section-icon"><i class="fas fa-rocket"></i></div><h2>Featured Drops</h2><p class="section-sub">the builds I would talk through in an interview</p></div>
-    <div class="projects-grid">
-
-      <article class="project-card wide reveal">
-        <div class="project-top"><div class="project-icon"><i class="fas fa-brain"></i></div><a href="https://github.com/z3yad30/Decision-Mirror" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Decision-Mirror on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Graduation project · Team lead</span>
-        <h3>Decision-Mirror</h3>
-        <p class="card-desc">People tell it how they made past decisions; an LLM extracts evidence for six behavioural traits, and a deterministic scoring engine turns that into a profile that advises on the next decision. Four LLM roles, versioned prompts, and a hard line between what the model extracts and what the code decides.</p>
-        <div class="skill-pills"><span class="spill">FastAPI</span><span class="spill">React · TS</span><span class="spill">SQLite</span><span class="spill">LLM gateway</span><span class="spill">pytest</span></div>
-        <div class="metrics"><div><span class="m-num cyan">6</span><em>traits scored</em></div><div><span class="m-num pink">10</span><em>engineers</em></div><div><span class="m-num lime">1,384</span><em>tests green</em></div></div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon orange"><i class="fas fa-bolt"></i></div><a href="https://github.com/z3yad30/DE_Project" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="California electricity demand pipeline on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Data engineering</span>
-        <h3>California Electricity Demand</h3>
-        <p class="card-desc">An hourly demand pipeline end to end: PostgreSQL star schema, Kestra orchestration in Docker, a promotion gate that only ships a retrained model if it beats the incumbent, and Power BI on top.</p>
-        <div class="skill-pills"><span class="spill">PostgreSQL</span><span class="spill">Kestra</span><span class="spill">Docker</span><span class="spill">Power BI</span></div>
-        <div class="metrics"><div><span class="m-num cyan">5.6%</span><em>holdout MAPE</em></div><div><span class="m-num pink">0.83</span><em>R²</em></div><div><span class="m-num lime">24,424</span><em>hours modelled</em></div></div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon purple"><i class="fas fa-scale-balanced"></i></div></div>
-        <span class="tag">FinYology · 4-person team</span>
-        <h3>Mizan — thin-file credit scoring</h3>
-        <p class="card-desc">Credit scoring for people and small businesses with no credit history: consented alternative data into a transparent scorecard plus gradient boosting, with a SHAP reason attached to every decision and fairness checks before anything ships.</p>
-        <div class="skill-pills"><span class="spill">Scorecard</span><span class="spill">Gradient boosting</span><span class="spill">SHAP</span></div>
-        <p class="fineprint">Timed to FRA decree 2863, which requires behavioural scoring from April 2027. Private repo.</p>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon blue"><i class="fas fa-bullseye"></i></div><a href="https://github.com/z3yad30/bank-marketing-project" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Bank marketing analysis on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Data analytics · Project lead</span>
-        <h3>Bank Marketing Deposit Analysis</h3>
-        <p class="card-desc">A six-person analytics delivery: 41,176 cleaned records, logistic regression for the targeting score, and a Power BI dashboard, shipped as a 17-page report and a 12-slide deck.</p>
-        <div class="skill-pills"><span class="spill">Python</span><span class="spill">scikit-learn</span><span class="spill">Power BI</span></div>
-        <div class="metrics"><div><span class="m-num cyan">0.80</span><em>ROC-AUC</em></div><div><span class="m-num pink">3.22×</span><em>lift, top 20%</em></div></div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon pink"><i class="fas fa-file-contract"></i></div><a href="https://github.com/z3yad30/Contract-Summary-Q-A-Assistant" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Smart contract RAG assistant on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">LLM · RAG</span>
-        <h3>Smart Contract Q&amp;A</h3>
-        <p class="card-desc">Retrieval-augmented answers over legal PDFs: semantic search with citations, clause summarisation, and a Gradio interface non-technical people can actually use.</p>
-        <div class="skill-pills"><span class="spill">LangChain</span><span class="spill">Chroma</span><span class="spill">OpenRouter</span><span class="spill">Gradio</span></div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon green"><i class="fas fa-users-rectangle"></i></div><a href="https://github.com/z3yad30/bank-customer-segmentation-clustering" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Bank customer segmentation on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Segmentation · Streamlit</span>
-        <h3>Bank Customer Segmentation</h3>
-        <p class="card-desc">45,000 bank customers grouped into five segments with K-Means and PCA, shipped as a Streamlit app where a marketing team can pick a segment and see exactly who is in it.</p>
-        <div class="skill-pills"><span class="spill">K-Means</span><span class="spill">PCA</span><span class="spill">Streamlit</span><span class="spill">Plotly</span></div>
-        <div class="metrics"><div><span class="m-num cyan">45k</span><em>customers</em></div><div><span class="m-num lime">5</span><em>segments</em></div></div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-top"><div class="project-icon yellow"><i class="fas fa-comment-dots"></i></div><a href="https://github.com/z3yad30/roberta-large-sentiment-imdb" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="RoBERTa sentiment API on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">NLP · Deployment</span>
-        <h3>RoBERTa Sentiment API</h3>
-        <p class="card-desc">A fine-tuned RoBERTa served behind FastAPI with batch predictions and confidence scores, plus a small dashboard for watching it work.</p>
-        <div class="skill-pills"><span class="spill">PyTorch</span><span class="spill">Transformers</span><span class="spill">FastAPI</span></div>
-        <div class="metrics"><div><span class="m-num pink">93%</span><em>IMDB accuracy</em></div></div>
-      </article>
-
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <section class="about" id="about">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>About</h2>
+      <span class="section-note">the short version</span>
     </div>
-
-    <div class="section-header more-head reveal"><h2>More Projects</h2><p class="section-sub">everything else that has a repo behind it</p></div>
-    <div class="mini-grid">
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon purple"><i class="fas fa-video"></i></div><a href="https://github.com/z3yad30/VideoMind" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="VideoMind on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">LLM · RAG · Full stack</span>
-        <h3>VideoMind</h3>
-        <p class="card-desc">Upload a video or an authorised YouTube link and ask it questions: local transcription, per-video vector index, timestamped summaries, and voice answers, with ownership checks per account.</p>
-        <div class="skill-pills"><span class="spill">FastAPI</span><span class="spill">faster-whisper</span><span class="spill">ChromaDB</span><span class="spill">Groq</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon pink"><i class="fas fa-hands-holding-child"></i></div><a href="https://github.com/z3yad30/creativa_hckathon" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Down Syndrome Support Assistant on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Hackathon · RAG</span>
-        <h3>Down Syndrome Support Assistant</h3>
-        <p class="card-desc">A grounded assistant for caregivers: question routing into case-specific flows, evidence retrieval from a curated PDF library, and answers that stay inside the literature. Built at Creativa.</p>
-        <div class="skill-pills"><span class="spill">LangChain</span><span class="spill">Chroma</span><span class="spill">Groq</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon cyan"><i class="fas fa-user-shield"></i></div><a href="https://github.com/z3yad30/fake_job_detection" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Fake job detection on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">NLP · Classification</span>
-        <h3>Fake Job Posting Detection</h3>
-        <p class="card-desc">Flags fraudulent listings from text and metadata: TF-IDF plus engineered red-flag features (missing logo, vague salary, urgency language), with a Streamlit app for single and bulk checks.</p>
-        <div class="skill-pills"><span class="spill">scikit-learn</span><span class="spill">XGBoost</span><span class="spill">Streamlit</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon green"><i class="fas fa-map-location-dot"></i></div><a href="https://github.com/z3yad30/SDAT_Project" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Indoor floor-plan GIS on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Spatial data · GIS</span>
-        <h3>Indoor Floor-Plan GIS</h3>
-        <p class="card-desc">A georeferenced campus floor plan turned into an interactive map: CRS setup, vector operations on rooms and corridors, raster handling and a 33-page technical report.</p>
-        <div class="skill-pills"><span class="spill">GeoPandas</span><span class="spill">Rasterio</span><span class="spill">Python</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon lime"><i class="fas fa-futbol"></i></div><a href="https://github.com/z3yad30/sport_analysis" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="World Cup dashboard on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Analytics · Web app</span>
-        <h3>World Cup 2022 Dashboard</h3>
-        <p class="card-desc">Every match of the tournament in one place: event timelines, group standings, knockout progression and per-fixture analysis pages.</p>
-        <div class="skill-pills"><span class="spill">Python</span><span class="spill">Flask</span><span class="spill">JavaScript</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon orange"><i class="fas fa-car-burst"></i></div><a href="https://github.com/z3yad30/ORVA-OnRoad-Vehicle-Assistance" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="ORVA on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Web · Node</span>
-        <h3>ORVA — roadside assistance</h3>
-        <p class="card-desc">Connects stranded drivers with mechanics: separate user, mechanic and admin dashboards, request lifecycle, admin approval, ratings, and photo uploads.</p>
-        <div class="skill-pills"><span class="spill">Node.js</span><span class="spill">Express</span><span class="spill">JavaScript</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon blue"><i class="fas fa-microchip"></i></div><a href="https://github.com/z3yad30/OS-Process-Scheduler" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="CPU scheduling visualiser on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Systems · Visualiser</span>
-        <h3>CPU Scheduling Visualiser</h3>
-        <p class="card-desc">Compares HPF, FCFS, Round Robin and SRTF on generated workloads, with waiting and turnaround times, bar charts and interactive Gantt timelines. Runs in the browser with no build step.</p>
-        <div class="skill-pills"><span class="spill">JavaScript</span><span class="spill">Canvas</span><span class="spill">Algorithms</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon purple"><i class="fas fa-warehouse"></i></div><a href="https://github.com/z3yad30/Sales-Data-Warehouse-ETL-Pipeline" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Sales data warehouse on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Data warehouse · ETL</span>
-        <h3>Sales Data Warehouse</h3>
-        <p class="card-desc">AdventureWorks sales moved into a star-schema warehouse with SSIS packages, then modelled for reporting in Power BI and Tableau.</p>
-        <div class="skill-pills"><span class="spill">SQL Server</span><span class="spill">SSIS</span><span class="spill">Star schema</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon yellow"><i class="fas fa-taxi"></i></div><a href="https://github.com/z3yad30/Ride-Booking-Analytics-Dashboard-Power-BI-" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Ride booking dashboard on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">BI · Dashboard</span>
-        <h3>Ride Booking Dashboard</h3>
-        <p class="card-desc">A Power BI build over ride-booking data: cleaning and transformation, DAX measures for cancellations, completion and revenue, and a dashboard built around the questions operations actually asks.</p>
-        <div class="skill-pills"><span class="spill">Power BI</span><span class="spill">DAX</span><span class="spill">Power Query</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon cyan"><i class="fas fa-sack-dollar"></i></div><a href="https://github.com/z3yad30/customer-spending-prediction-xgboost" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Customer spending prediction on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Regression · Tabular</span>
-        <h3>Customer Spending Prediction</h3>
-        <p class="card-desc">An XGBoost regressor that predicts how much a customer will spend from demographics, income, education and occupation, evaluated on R², MAE and MSE.</p>
-        <div class="skill-pills"><span class="spill">XGBoost</span><span class="spill">pandas</span><span class="spill">scikit-learn</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon green"><i class="fas fa-plug-circle-bolt"></i></div><a href="https://github.com/z3yad30/Electricity_Bill_Prediction" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Electricity load prediction on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Forecasting · ML</span>
-        <h3>Electricity Load Prediction</h3>
-        <p class="card-desc">Regression models that forecast electricity load from historical consumption and price data, with the charts a household or a small operator would actually read.</p>
-        <div class="skill-pills"><span class="spill">scikit-learn</span><span class="spill">pandas</span><span class="spill">Matplotlib</span></div>
-      </article>
-
-      <article class="project-card mini reveal">
-        <div class="project-top"><div class="project-icon pink"><i class="fas fa-layer-group"></i></div><a href="https://github.com/z3yad30/transfer-learning-resnet50-mnist" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Transfer learning with ResNet-50 on GitHub"><i class="fab fa-github"></i></a></div>
-        <span class="tag">Computer vision</span>
-        <h3>Transfer Learning with ResNet-50</h3>
-        <p class="card-desc">A frozen ImageNet ResNet-50 with a custom head, retrained on a digit-classification task: why reuse beats training a deep CNN from scratch on a small dataset.</p>
-        <div class="skill-pills"><span class="spill">PyTorch</span><span class="spill">ResNet-50</span><span class="spill">Transfer learning</span></div>
-      </article>
-
-    </div>
-
-    <p class="repo-line reveal"><a href="https://github.com/z3yad30?tab=repositories" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> All repositories on GitHub</a></p>
-    <p class="small-line reveal">Smaller coursework repos: <a href="https://github.com/z3yad30/cnn-image-classification-mnist" target="_blank" rel="noopener noreferrer">CNN on MNIST</a>, <a href="https://github.com/z3yad30/Chinook-Database-Project" target="_blank" rel="noopener noreferrer">Chinook SQL</a>, <a href="https://github.com/z3yad30/Iris-Flower-Classification" target="_blank" rel="noopener noreferrer">Iris classification</a>, <a href="https://github.com/z3yad30/Logistic-Regression" target="_blank" rel="noopener noreferrer">logistic regression</a>, <a href="https://github.com/z3yad30/Multibe-Linear-Regression" target="_blank" rel="noopener noreferrer">multiple linear regression</a>, <a href="https://github.com/z3yad30/3D_Chess-Game" target="_blank" rel="noopener noreferrer">3D chess in C++</a>.</p>
-  </section>
-
-  <section class="glass-card contact-card reveal" id="contact">
-    <div class="card-header"><div class="icon-bubble green"><i class="fas fa-satellite-dish"></i></div><h2>Contact</h2></div>
-    <p class="summary-text">Hiring for a junior data engineering or applied AI role? I reply to everything.</p>
-    <div class="contact-pills contact-pills-lg">
-      <a href="mailto:zeyad.mo.refaey@gmail.com" class="pill"><i class="fas fa-envelope"></i> zeyad.mo.refaey@gmail.com</a>
-      <a href="tel:+201026887363" class="pill"><i class="fas fa-phone"></i> +20 102 688 7363</a>
-      <a href="#" class="pill"><i class="fas fa-location-dot"></i> Cairo, Egypt · EET</a>
-      <a href="https://github.com/z3yad30" target="_blank" rel="noopener noreferrer" class="pill"><i class="fab fa-github"></i> GitHub</a>
-      <a href="https://linkedin.com/in/zeyadrefaey" target="_blank" rel="noopener noreferrer" class="pill"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <div class="about-grid">
+      <p class="statement" id="statement">Most of what I build lands in the awkward middle of AI: retrieval that has to cite, scores that have to be explained, pipelines that have to run every hour without anyone watching. That is the part I like.</p>
+      <div class="about-side">
+        <p>I lead a ten-person team on <strong>Decision-Mirror</strong>, our graduation project, where I own the merges, the evaluation and the final delivery. Outside university I have shipped a RAG assistant over smart-contract PDFs, a fine-tuned sentiment API, and an hourly forecasting pipeline for California electricity demand.</p>
+        <p>Currently looking for a junior data engineering or applied AI role: full-time, on-site in Cairo or remote.</p>
+        <div class="about-facts">
+          <div><span>Focus</span><b>Applied AI · data engineering</b></div>
+          <div><span>Studying</span><b>BSc Data Science, ECU 2023 – 2027</b></div>
+          <div><span>Looking for</span><b>Junior role, Cairo or remote</b></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="reveal"><div class="footer-glow"></div><p class="footer-text">Built with <i class="fas fa-heart" style="color:#ff2d75"></i> &amp; cyberpunk energy</p><p class="footer-copy">© <span id="year"></span> Zeyad Mohamed Ahmed Refaey</p><div class="footer-socials"><a href="https://github.com/z3yad30" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fab fa-github"></i></a><a href="https://linkedin.com/in/zeyadrefaey" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:zeyad.mo.refaey@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a></div></footer>
-</div>
+  <!-- ══════════════ PATH: EXPERIENCE + EDUCATION ══════════════ -->
+  <section class="path" id="path">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Path</h2>
+      <span class="section-note">experience, education, certificates</span>
+    </div>
+
+    <div class="path-grid">
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-meta"><span class="tl-when">Dec 2025 – Jan 2026</span><span class="tl-where">Fawry</span></div>
+          <h3>Data Science Intern</h3>
+          <ul>
+            <li>NLP sentiment system with LSTM/GRU + FastAPI</li>
+            <li>K-Means clustering on 45k+ bank customers</li>
+            <li>Neural nets and regression models for finance</li>
+          </ul>
+        </article>
+        <article class="tl-item">
+          <div class="tl-meta"><span class="tl-when">2025</span><span class="tl-where">NTI</span></div>
+          <h3>Data Analysis Intern</h3>
+          <ul>
+            <li>Power BI dashboards, SQL and Python EDA</li>
+          </ul>
+        </article>
+        <article class="tl-item">
+          <div class="tl-meta"><span class="tl-when">2023 – 2027</span><span class="tl-where">ECU</span></div>
+          <h3>BSc in Data Science</h3>
+          <ul>
+            <li>Egyptian Chinese University, Faculty of Computers &amp; IT</li>
+            <li>Graduation project: Decision-Mirror</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="side-cards">
+        <section class="card">
+          <h3 class="card-title">Certifications</h3>
+          <ul class="cert-list">
+            <li><span class="cert-mark">01</span><div><b>Building RAG Agents with LLMs</b><em>NVIDIA DLI</em></div></li>
+            <li><span class="cert-mark">02</span><div><b>Prompt Engineering &amp; LLM Apps</b><em>NVIDIA</em></div></li>
+            <li><span class="cert-mark">03</span><div><b>Deep Learning with PyTorch</b><em>Mahara Tech</em></div></li>
+            <li><span class="cert-mark">04</span><div><b>AI &amp; Machine Learning</b><em>Sprints</em></div></li>
+          </ul>
+        </section>
+        <section class="card">
+          <h3 class="card-title">Training &amp; badges</h3>
+          <div class="train">
+            <div class="train-item">
+              <div class="train-head"><b>Generative AI — Advanced</b><span>NVIDIA DLI</span></div>
+              <p>RAG agents, LLMs, vector DB, 100h intensive</p>
+            </div>
+            <div class="train-item">
+              <div class="train-head"><b>Generative AI — Beginner</b><span>NVIDIA DLI</span></div>
+              <p>Prompt engineering, LLMs, RAG concepts, 35h</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ STACK ══════════════ -->
+  <section class="stack" id="stack">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Stack</h2>
+      <span class="section-note">what I reach for</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-group"><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>TypeScript</li><li>R</li></ul></div>
+      <div class="stack-group"><h4>ML &amp; deep learning</h4><ul><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>HuggingFace</li></ul></div>
+      <div class="stack-group"><h4>LLM &amp; retrieval</h4><ul><li>LangChain</li><li>Chroma</li><li>Sentence-Transformers</li><li>OpenRouter</li></ul></div>
+      <div class="stack-group"><h4>Data &amp; infra</h4><ul><li>PostgreSQL</li><li>Kestra</li><li>Docker</li><li>Git</li></ul></div>
+      <div class="stack-group"><h4>Serving &amp; UI</h4><ul><li>FastAPI</li><li>Streamlit</li><li>Gradio</li><li>React</li></ul></div>
+      <div class="stack-group"><h4>Analytics</h4><ul><li>Power BI</li><li>pandas</li><li>Plotly</li><li>Jupyter</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Hiring for a junior data engineering or applied AI role? I reply to everything.</p>
+      <h2 class="contact-title">Let's <em>talk</em></h2>
+      <a class="contact-mail" href="mailto:zeyad.mo.refaey@gmail.com">
+        <span>zeyad.mo.refaey@gmail.com</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="contact-links">
+        <a href="tel:+201026887363">+20 102 688 7363</a>
+        <a href="https://github.com/z3yad30" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/zeyadrefaey" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/z3yad30?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories</a>
+      </div>
+      <p class="small-line">Smaller coursework repos:
+        <a href="https://github.com/z3yad30/cnn-image-classification-mnist" target="_blank" rel="noopener noreferrer">CNN on MNIST</a>,
+        <a href="https://github.com/z3yad30/Chinook-Database-Project" target="_blank" rel="noopener noreferrer">Chinook SQL</a>,
+        <a href="https://github.com/z3yad30/Iris-Flower-Classification" target="_blank" rel="noopener noreferrer">Iris classification</a>,
+        <a href="https://github.com/z3yad30/Logistic-Regression" target="_blank" rel="noopener noreferrer">logistic regression</a>,
+        <a href="https://github.com/z3yad30/Multibe-Linear-Regression" target="_blank" rel="noopener noreferrer">multiple linear regression</a>,
+        <a href="https://github.com/z3yad30/3D_Chess-Game" target="_blank" rel="noopener noreferrer">3D chess in C++</a>.
+      </p>
+    </div>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Zeyad Mohamed Ahmed Refaey</span>
+      <span>Cairo, Egypt · EET</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
 
 <script src="script.js"></script>
 </body>
